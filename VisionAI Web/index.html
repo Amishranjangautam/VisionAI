@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VissionAi</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      /* Sage Green Color Palette */
+      --sage-dark: #96a88e;
+      --sage-primary: #9bac93;
+      --sage-medium: #a1b59b;
+      --sage-light: #b7ceb4;
+      --sage-lighter: #c2d6bc;
+      --sage-lightest: #e8eee4;
+      --sage-cream: #f0f0f0;
+      /* Accent colors derived from sage */
+      --sage-accent: #7d9471;
+      --sage-accent-hover: #6b8061;
+      --sage-text-dark: #4a5442;
+      --sage-text-medium: #6b7861;
+      --sage-text-light: #8a9580;
+      /* Background colors */
+      --bg-primary: #F0F0F0;
+      --bg-sidebar: #F0F0F0;
+      --bg-tertiary: rgba(183, 206, 180, 0.4);
+      --bg-card: rgba(194, 214, 188, 0.3);
+    }
+    :root.dark-mode {
+      --bg-primary: #23272f;
+      --bg-sidebar: #23272f;
+      --bg-tertiary: #2c313a;
+      --bg-card: #23272f;
+      --sage-accent: #b7ceb4;
+      --sage-accent-hover: #a1b59b;
+      --sage-text-dark: #f0f0f0;
+      --sage-text-medium: #c2d6bc;
+      --sage-text-light: #b7ceb4;
+      --sage-lighter: #2c313a;
+      --sage-lightest: #31363f;
+      --sage-cream: #23272f;
+    }
+    body {
+      background: var(--bg-primary);
+      color: var(--sage-text-dark);
+      transition: background 0.3s, color 0.3s;
+    }
+    .bg-sage {
+      background: var(--sage-primary) !important;
+    }
+    .bg-sage-accent {
+      background: var(--sage-accent) !important;
+    }
+    .bg-sage-light {
+      background: var(--sage-light) !important;
+    }
+    .bg-sage-lighter {
+      background: var(--sage-lighter) !important;
+    }
+    .bg-sage-card {
+      background: var(--bg-card) !important;
+    }
+    .text-sage-dark {
+      color: var(--sage-text-dark) !important;
+    }
+    .text-sage-medium {
+      color: var(--sage-text-medium) !important;
+    }
+    .text-sage-accent {
+      color: var(--sage-accent) !important;
+    }
+    .border-sage {
+      border-color: var(--sage-accent) !important;
+    }
+    .hover\:bg-sage-accent:hover {
+      background: var(--sage-accent-hover) !important;
+      color: var(--sage-text-dark) !important;
+    }
+    .hover\:bg-sage-light:hover {
+      background: var(--sage-light) !important;
+    }
+    .hover\:bg-sage-lighter:hover {
+      background: var(--sage-lighter) !important;
+    }
+    .hover\:bg-sage-card:hover {
+      background: var(--bg-card) !important;
+    }
+    .shadow-sage {
+      box-shadow: 0 2px 8px 0 rgba(123, 148, 113, 0.12);
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--sage-accent);
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px 0 rgba(123, 148, 113, 0.10);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 24px 0 rgba(123, 148, 113, 0.18);
+      transform: translateY(-4px) scale(1.01);
+    }
+    .btn-sage {
+      background: var(--sage-accent);
+      color: var(--sage-text-dark);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      border: none;
+      outline: none;
+      box-shadow: 0 1px 4px 0 rgba(123, 148, 113, 0.10);
+    }
+    .btn-sage:hover {
+      background: var(--sage-accent-hover);
+      color: var(--sage-text-dark);
+      transform: scale(1.04);
+    }
+    .btn-outline-sage {
+      background: transparent;
+      color: var(--sage-accent);
+      border: 2px solid var(--sage-accent);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s, border 0.2s, transform 0.2s;
+    }
+    .btn-outline-sage:hover {
+      background: var(--sage-lightest);
+      color: var(--sage-accent-hover);
+      border-color: var(--sage-accent-hover);
+      transform: scale(1.04);
+    }
+    .floating-dark-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: var(--bg-card);
+      border: 2px solid var(--sage-accent);
+      border-radius: 50%;
+      width: 3.5rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px 0 rgba(123, 148, 113, 0.15);
+      cursor: pointer;
+      transition: background 0.2s, border 0.2s;
+    }
+    .floating-dark-toggle:focus {
+      outline: 2px solid var(--sage-accent-hover);
+    }
+    .floating-dark-toggle svg {
+      width: 2rem;
+      height: 2rem;
+      color: var(--sage-accent);
+      transition: color 0.2s;
+    }
+    .floating-dark-toggle:hover {
+      background: var(--sage-lightest);
+      border-color: var(--sage-accent-hover);
+    }
+    @media (max-width: 640px) {
+      .floating-dark-toggle {
+        bottom: 1rem;
+        right: 1rem;
+        width: 2.8rem;
+        height: 2.8rem;
+      }
+      .floating-dark-toggle svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+    /* Animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .animate-fadeIn { animation: fadeIn 1s ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col" style="background: var(--bg-primary); color: var(--sage-text-dark);">
+
+  <!-- Floating Dark Mode Toggle -->
+  <button id="darkModeToggle" class="floating-dark-toggle" aria-label="Toggle dark mode">
+    <svg id="darkModeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path id="moonIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+    </svg>
+  </button>
+
+  <!-- Header -->
+  <header class="bg-sage-lightest border-b shadow-sm fixed w-full top-0 z-50">
+    <div class="container mx-auto px-4 py-6 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-10 h-10 bg-sage-accent rounded-full flex items-center justify-center">
+          <img src="https://placeholder-image-service.onrender.com/image/32x32?prompt=Accessibility%20icon" 
+               alt="Accessibility Icon" class="w-6 h-6" />
+        </div>
+        <h1 class="text-2xl font-bold text-sage-dark">VisionAI</h1>
+      </div>
+      <nav class="hidden md:flex space-x-6">
+        <a href="#features" class="hover:text-sage-accent transition-colors">Features</a>
+        <a href="#download" class="hover:text-sage-accent transition-colors">Download</a>
+        <a href="#support" class="hover:text-sage-accent transition-colors">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-28 text-center bg-sage-lightest">
+    <h2 class="text-4xl md:text-5xl font-bold mb-6 animate-fadeIn text-sage-dark">Making Communication Accessible for Everyone</h2>
+    <p class="text-lg text-sage-medium mb-8 max-w-2xl mx-auto">
+      Our tools help people with hearing, speech, and visual impairments communicate more effectively and access content with ease.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="tool.html" class="btn-sage text-center">Try Web Version</a>
+      <button class="btn-outline-sage">Download App</button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-sage-cream">
+    <h2 class="text-3xl font-bold text-center mb-12 text-sage-dark">Choose Your Accessibility Solution</h2>
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto px-4">
+
+      <!-- Card 1 -->
+      <div class="card p-6">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-sage-lighter rounded-full mx-auto flex items-center justify-center mb-4">
+            <img src="https://placeholder-image-service.onrender.com/image/48x48?prompt=speech%20icon" class="w-8 h-8" />
+          </div>
+          <h3 class="text-2xl font-semibold text-sage-dark">Speech Tools</h3>
+          <p class="text-sage-medium">For hearing and speech impaired users</p>
+        </div>
+        <ul class="space-y-4 text-sage-dark">
+          <li><strong>TTS:</strong> Convert text into natural speech</li>
+          <li><strong>STT:</strong> Convert spoken words into text</li>
+        </ul>
+        <a href="tool.html" class="mt-6 w-full btn-sage block text-center">Start Using Web Tools</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card p-6">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-sage-lighter rounded-full mx-auto flex items-center justify-center mb-4">
+            <img src="https://placeholder-image-service.onrender.com/image/48x48?prompt=app%20icon" class="w-8 h-8" />
+          </div>
+          <h3 class="text-2xl font-semibold text-sage-dark">Full App Experience</h3>
+          <p class="text-sage-medium">Advanced features for accessibility</p>
+        </div>
+        <ul class="space-y-4 text-sage-dark">
+          <li><strong>IMG:</strong> Image to Audio Descriptions</li>
+          <li><strong>SUB:</strong> Real-time Subtitles</li>
+          <li><strong>+</strong> Offline mode & custom voices</li>
+        </ul>
+        <button class="mt-6 w-full btn-outline-sage">Download Mobile App</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-sage-lightest">
+    <h2 class="text-3xl font-bold text-center mb-12 text-sage-dark">How It Works</h2>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+      <div class="text-center hover:scale-105 transition">
+        <div class="w-20 h-20 bg-sage-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-sage-accent font-bold">1</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-sage-dark">Choose Your Tool</h3>
+        <p class="text-sage-medium">Pick between web tools or full mobile app</p>
+      </div>
+      <div class="text-center hover:scale-105 transition">
+        <div class="w-20 h-20 bg-sage-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-sage-accent font-bold">2</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-sage-dark">Customize Settings</h3>
+        <p class="text-sage-medium">Adjust voices, speed & accessibility preferences</p>
+      </div>
+      <div class="text-center hover:scale-105 transition">
+        <div class="w-20 h-20 bg-sage-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-sage-accent font-bold">3</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-sage-dark">Start Communicating</h3>
+        <p class="text-sage-medium">Enjoy smooth, barrier-free communication</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA -->
+  <section id="download" class="py-20 bg-sage-accent text-sage-dark text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Enhance Your Accessibility?</h2>
+    <p class="mb-8 opacity-90 max-w-xl mx-auto">Download our app today and unlock the full potential of accessible technology.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button class="btn-sage bg-white text-sage-dark flex items-center justify-center">
+        <img src="https://placeholder-image-service.onrender.com/image/20x20?prompt=apple%20icon" class="w-5 h-5 mr-2" /> App Store
+      </button>
+      <button class="btn-sage bg-white text-sage-dark flex items-center justify-center">
+        <img src="https://placeholder-image-service.onrender.com/image/20x20?prompt=google%20icon" class="w-5 h-5 mr-2" /> Google Play
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sage-cream py-12 border-t border-sage">
+    <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-semibold mb-4 text-sage-dark">VisionAI</h3>
+        <p class="text-sage-medium text-sm">Making technology accessible through innovative speech and vision tools.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4 text-sage-dark">Features</h3>
+        <ul class="space-y-2 text-sm text-sage-medium">
+          <li>Text-to-Speech</li>
+          <li>Speech-to-Text</li>
+          <li>Image Description</li>
+          <li>Subtitles</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4 text-sage-dark">Support</h3>
+        <ul class="space-y-2 text-sm text-sage-medium">
+          <li>Help Center</li>
+          <li>Accessibility Guide</li>
+          <li>Contact Us</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4 text-sage-dark">Legal</h3>
+        <ul class="space-y-2 text-sm text-sage-medium">
+          <li>Privacy Policy</li>
+          <li>Terms of Service</li>
+          <li>Accessibility Statement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-sm text-sage-light mt-8">©️ 2025 VisionAI. All rights reserved.</div>
+  </footer>
+
+  <!-- Dark Mode Script -->
+  <script>
+    // Dark mode logic with localStorage persistence
+    const root = document.documentElement;
+    const darkToggle = document.getElementById('darkModeToggle');
+    const darkIcon = document.getElementById('darkModeIcon');
+    const moonPath = "M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z";
+    const sunPath = "M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z";
+
+    function setDarkMode(enabled) {
+      if (enabled) {
+        root.classList.add('dark-mode');
+        darkIcon.innerHTML = `<path id='sunIcon' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='${sunPath}' />`;
+      } else {
+        root.classList.remove('dark-mode');
+        darkIcon.innerHTML = `<path id='moonIcon' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='${moonPath}' />`;
+      }
+    }
+    // On load, set mode from localStorage or system
+    const userPref = localStorage.getItem('accessivoice-dark-mode');
+    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setDarkMode(userPref === 'dark' || (!userPref && systemPref));
+    // Toggle on click
+    darkToggle.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark-mode');
+      setDarkMode(isDark);
+      localStorage.setItem('accessivoice-dark-mode', isDark ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>

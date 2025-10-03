@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Information -->
+    <string name="app_name">VisionAI</string>
+    <string name="app_subtitle">Accessibility features for visual and hearing impairments</string>
+
+    <!-- Main Activity -->
+    <string name="speech_to_text">Speech ↔ Text</string>
+    <string name="text_to_speech">Text → Speech</string>
+    <string name="image_to_audio">Image → Audio</string>
+    <string name="video_subtitle">Video Subtitles</string>
+    <string name="instructions">Select any feature above to get started with accessibility tools designed to assist users with visual and hearing impairments.</string>
+
+    <!-- Speech to Text Activity -->
+    <string name="stt_instructions">Tap \"Start Listening\" to begin converting your speech to text. The app will listen and display your spoken words.</string>
+    <string name="start_listening">Start\nListening</string>
+    <string name="stop_listening">Stop\nListening</string>
+    <string name="clear_text">Clear\nText</string>
+    <string name="result_label">Recognized Text:</string>
+    <string name="speech_result_placeholder">Your speech will be converted to text here...</string>
+    <string name="ready_status">Ready</string>
+    <string name="listening_status">Listening...</string>
+
+    <!-- Text to Speech Activity -->
+    <string name="tts_instructions">Enter text below and tap \"Speak\" to hear it spoken aloud. Adjust rate and pitch for better clarity.</string>
+    <string name="input_text_label">Enter Text:</string>
+    <string name="text_input_hint">Type or paste text here to be spoken aloud...</string>
+    <string name="speak">Speak</string>
+    <string name="pause">Pause</string>
+    <string name="stop">Stop</string>
+    <string name="speech_rate_label">Speech Rate:</string>
+    <string name="speech_pitch_label">Speech Pitch:</string>
+    <string name="tts_tips">Tips: Use the rate and pitch controls to customize speech output for better clarity and understanding.</string>
+
+    <!-- Image to Audio Activity -->
+    <string name="image_to_audio_instructions">Take a photo or select an image to get an audio description of what\'s in the picture.</string>
+    <string name="take_photo">Take\nPhoto</string>
+    <string name="select_image">Select\nImage</string>
+    <string name="image_placeholder">No image selected\nTap camera or gallery button</string>
+    <string name="caption_label">Image Description:</string>
+    <string name="caption_placeholder">Image caption will appear here after processing...</string>
+    <string name="speak_caption">Listen</string>
+    <string name="feature_info_title">How This Works:</string>
+    <string name="image_to_audio_info">This feature uses AI to analyze images and provide detailed audio descriptions, making visual content accessible to users with visual impairments.</string>
+
+    <!-- Video Subtitle Activity -->
+    <string name="video_subtitle_instructions">Select a video file to play with automatic subtitle generation and audio descriptions.</string>
+    <string name="select_video">Select\nVideo</string>
+    <string name="hide_subtitles">Hide\nSubtitles</string>
+    <string name="show_subtitles">Show\nSubtitles</string>
+    <string name="video_placeholder">No video selected\nTap \"Select Video\" to begin</string>
+    <string name="video_name_placeholder">Video Name</string>
+    <string name="video_details_placeholder">Duration and format details</string>
+    <string name="accessibility_features_title">VisionAI Features</string>
+    <string name="video_accessibility_info">• Automatic subtitle generation\n• Large, accessible video controls\n• Audio descriptions\n• Keyboard navigation support</string>
+    <string name="video_player_content_description">Video Player with Real-time Subtitles</string>
+    <string name="video_subtitle_instructions_content_description">Select a video file to play with automatic subtitle generation</string>
+    <string name="select_video_content_description">Select video file from storage</string>
+    <string name="toggle_subtitles_content_description">Toggle subtitles visibility</string>
+    <string name="video_placeholder_icon_content_description">Video placeholder icon</string>
+    <string name="video_placeholder_text_content_description">No video selected - tap select video to begin</string>
+    <string name="selected_video_name_content_description">Selected video name</string>
+    <string name="video_details_content_description">Video duration and format details</string>
+    <string name="accessibility_features_available_content_description">Accessibility features available</string>
+    <string name="video_accessibility_info_content_description">Automatic subtitle generation, audio description, and accessible video controls available</string>
+
+
+    <!-- Common Labels -->
+    <string name="loading">Loading...</string>
+    <string name="processing">Processing...</string>
+    <string name="error">Error</string>
+    <string name="success">Success</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="settings">Settings</string>
+    <string name="help">Help</string>
+    <string name="about">About</string>
+
+    <!-- Permission Messages -->
+    <string name="permission_camera_title">Camera Permission</string>
+    <string name="permission_camera_message">This app needs camera permission to take photos for image description.</string>
+    <string name="permission_microphone_title">Microphone Permission</string>
+    <string name="permission_microphone_message">This app needs microphone permission for speech recognition.</string>
+    <string name="permission_storage_title">Storage Permission</string>
+    <string name="permission_storage_message">This app needs storage permission to access your photos and videos.</string>
+    <string name="permission_granted">Permission granted</string>
+    <string name="permission_denied">Permission denied</string>
+
+    <!-- Error Messages -->
+    <string name="error_no_microphone">No microphone detected</string>
+    <string name="error_no_camera">No camera detected</string>
+    <string name="error_speech_recognition">Speech recognition not available</string>
+    <string name="error_tts_not_available">Text-to-speech not available</string>
+    <string name="error_image_processing">Error processing image</string>
+    <string name="error_video_playback">Error playing video</string>
+    <string name="error_file_not_found">File not found</string>
+    <string name="error_network">Network error</string>
+    <string name="error_unknown">Unknown error occurred</string>
+
+    <!-- Success Messages -->
+    <string name="success_image_processed">Image processed successfully</string>
+    <string name="success_speech_recognized">Speech recognized</string>
+    <string name="success_text_spoken">Text spoken successfully</string>
+    <string name="success_video_loaded">Video loaded successfully</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="accessibility_main_button">Main feature button</string>
+    <string name="accessibility_back_button">Navigate back</string>
+    <string name="accessibility_menu_button">Open menu</string>
+    <string name="accessibility_play_button">Play video</string>
+    <string name="accessibility_pause_button">Pause video</string>
+    <string name="accessibility_volume_control">Volume control</string>
+    <string name="accessibility_progress_bar">Playback progress</string>
+
+    <!-- Help and Instructions -->
+    <string name="help_speech_to_text">Speak clearly into your device\'s microphone. The app will convert your speech to text in real-time.</string>
+    <string name="help_text_to_speech">Type or paste text, then tap speak. Adjust rate and pitch for optimal listening experience.</string>
+    <string name="help_image_to_audio">Take or select photos to get detailed audio descriptions of visual content.</string>
+    <string name="help_video_subtitle">Play videos with automatically generated subtitles and audio descriptions.</string>
+
+    <!-- Settings -->
+    <string name="settings_language">Language</string>
+    <string name="settings_speech_rate">Default Speech Rate</string>
+    <string name="settings_speech_pitch">Default Speech Pitch</string>
+    <string name="settings_font_size">Font Size</string>
+    <string name="settings_high_contrast">High Contrast Mode</string>
+    <string name="settings_large_buttons">Large Buttons</string>
+    <string name="settings_haptic_feedback">Haptic Feedback</string>
+
+    <!-- About -->
+    <string name="about_title">About Accessibility Helper</string>
+    <string name="about_description">This app provides accessibility features to assist users with visual and hearing impairments, including speech recognition, text-to-speech, image descriptions, and video subtitles.</string>
+    <string name="about_version">Version 1.0</string>
+    <string name="about_developer">Developed for accessibility inclusion</string>
+
+    <!-- Content Descriptions for Accessibility -->
+    <string name="content_desc_app_logo">Accessibility Helper app logo</string>
+    <string name="content_desc_microphone_icon">Microphone icon</string>
+    <string name="content_desc_speaker_icon">Speaker icon</string>
+    <string name="content_desc_camera_icon">Camera icon</string>
+    <string name="content_desc_video_icon">Video player icon</string>
+    <string name="content_desc_image_icon">Image icon</string>
+    <string name="content_desc_play_icon">Play button</string>
+    <string name="content_desc_pause_icon">Pause button</string>
+    <string name="content_desc_stop_icon">Stop button</string>
+    <string name="content_desc_clear_icon">Clear text icon</string>
+</resources>

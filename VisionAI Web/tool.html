@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+        }
+
+        :root {
+            /* Sage Green Color Palette */
+            --sage-dark: #96a88e;
+            --sage-primary: #9bac93;
+            --sage-medium: #a1b59b;
+            --sage-light: #b7ceb4;
+            --sage-lighter: #c2d6bc;
+            --sage-lightest: #e8eee4;
+            --sage-cream: #f0f0f0;
+            
+            /* Accent colors derived from sage */
+            --sage-accent: #7d9471;
+            --sage-accent-hover: #6b8061;
+            --sage-text-dark: #4a5442;
+            --sage-text-medium: #6b7861;
+            --sage-text-light: #8a9580;
+            
+            /* Background colors */
+            --bg-primary: #F0F0F0;
+            --bg-sidebar: #F0F0F0;
+            --bg-tertiary: rgba(183, 206, 180, 0.4);
+            --bg-card: rgba(194, 214, 188, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--sage-text-dark);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--sage-lighter);
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--sage-text-dark);
+        }
+
+        .logo::before {
+            content: "🛠";
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .nav-section {
+            margin-bottom: 35px;
+        }
+
+        .nav-section h3 {
+            font-size: 11px;
+            color: var(--sage-text-medium);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 500;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            background: transparent;
+            border: none;
+            color: var(--sage-text-medium);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--sage-lightest);
+            color: var(--sage-text-dark);
+        }
+
+        .nav-item.active {
+            background: var(--sage-lighter);
+            color: var(--sage-text-dark);
+            font-weight: 600;
+        }
+
+        .nav-item::before {
+            margin-right: 12px;
+            width: 16px;
+            font-size: 16px;
+        }
+
+        .nav-item.overview::before { content: "🏠"; }
+        .nav-item.speech::before { content: "🎤"; }
+        .nav-item.images::before { content: "🖼️"; }
+        .nav-item.subtitles::before { content: "📝"; }
+        .nav-item.settings::before { content: "⚙️"; }
+
+        .quick-actions {
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: transparent;
+            border: 1px solid var(--sage-accent);
+            color: var(--sage-accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--sage-lightest);
+            color: var(--sage-text-dark);
+        }
+
+        .action-btn.primary {
+            background: var(--sage-accent);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: var(--sage-accent-hover);
+        }
+
+        .action-btn::before {
+            margin-right: 8px;
+        }
+
+        .action-btn.stt::before { content: "🎤"; }
+        .action-btn.tts::before { content: "🔊"; }
+        .action-btn.upload::before { content: "📁"; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--sage-text-dark);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            background: white;
+            border: 1px solid var(--sage-light);
+            border-radius: 8px;
+            padding: 10px 16px 10px 40px;
+            color: var(--sage-text-dark);
+            width: 280px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--sage-accent);
+            box-shadow: 0 0 0 3px var(--sage-lighter);
+        }
+
+        .search-input::placeholder {
+            color: var(--sage-text-light);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sage-text-light);
+            font-size: 16px;
+        }
+
+        .download-app-btn {
+            background: var(--sage-accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .download-app-btn:hover {
+            background: var(--sage-accent-hover);
+        }
+
+        /* Button Animations and Hover Effects */
+        button,
+        .action-btn,
+        .control-btn,
+        .preferences-btn,
+        .upload-image-btn,
+        .play-description-btn,
+        .download-app-btn,
+        .download-app-small,
+        .camera-btn,
+        .upload-video-btn,
+        .nav-item {
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+            cursor: pointer;
+        }
+        
+        button:hover,
+        .action-btn:hover,
+        .control-btn:hover,
+        .preferences-btn:hover,
+        .upload-image-btn:hover,
+        .play-description-btn:hover,
+        .download-app-btn:hover,
+        .download-app-small:hover,
+        .camera-btn:hover,
+        .upload-video-btn:hover,
+        .nav-item:hover {
+            transform: scale(1.045);
+            box-shadow: 0 4px 18px 0 rgba(125, 148, 113, 0.15), 0 1.5px 6px 0 rgba(0,0,0,0.10);
+            filter: brightness(1.08);
+        }
+        
+        button:active,
+        .action-btn:active,
+        .control-btn:active,
+        .preferences-btn:active,
+        .upload-image-btn:active,
+        .play-description-btn:active,
+        .download-app-btn:active,
+        .download-app-small:active,
+        .camera-btn:active,
+        .upload-video-btn:active,
+        .nav-item:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px 0 rgba(125, 148, 113, 0.12), 0 1px 3px 0 rgba(0,0,0,0.08);
+            filter: brightness(0.98);
+        }
+
+        /* Feature Cards */
+        .features-container {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            max-width: 1400px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .feature-title {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--sage-text-dark);
+        }
+
+        .feature-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .preferences-btn {
+            background: transparent;
+            border: 1px solid var(--sage-text-light);
+            color: var(--sage-text-light);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .preferences-btn:hover {
+            border-color: var(--sage-accent);
+            color: var(--sage-accent);
+        }
+
+        /* Speech Feature Layout */
+        .speech-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .input-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            font-size: 13px;
+            color: var(--sage-text-medium);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .speech-area {
+            background: white;
+            border: 2px solid var(--sage-lighter);
+            border-radius: 12px;
+            padding: 32px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .speech-area:hover {
+            border-color: var(--sage-accent);
+        }
+
+        .speech-area.listening {
+            border-color: #d97706;
+            background: rgba(217, 119, 6, 0.1);
+        }
+
+        .mic-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--sage-text-light);
+        }
+
+        .speech-area.listening .mic-icon {
+            color: #d97706;
+        }
+
+        .speech-text {
+            color: var(--sage-text-medium);
+            font-size: 14px;
+        }
+
+        .transcribed-area {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 120px;
+            margin-top: 16px;
+            color: var(--sage-text-medium);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .text-input {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 140px;
+            color: var(--sage-text-dark);
+            resize: vertical;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--sage-accent);
+        }
+
+        .text-input::placeholder {
+            color: var(--sage-text-light);
+        }
+
+        /* Custom style for speech rate slider */
+        #speechRate {
+            accent-color: #96a88e;
+            border-radius: 8px; /* Curve the slider itself */
+        }
+        /* For better cross-browser support */
+        #speechRate::-webkit-slider-thumb {
+            background: #96a88e;
+            border-radius: 50%; /* Fully round thumb */
+        }
+        #speechRate::-moz-range-thumb {
+            background: #96a88e;
+            border-radius: 50%;
+        }
+        #speechRate::-ms-thumb {
+            background: #96a88e;
+            border-radius: 50%;
+        }
+        #speechRate::-webkit-slider-runnable-track {
+            background: #e8eee4;
+            border-radius: 8px; /* Curve the track */
+        }
+        #speechRate::-moz-range-track {
+            background: #e8eee4;
+            border-radius: 8px;
+        }
+        #speechRate::-ms-fill-lower, #speechRate::-ms-fill-upper {
+            background: #e8eee4;
+            border-radius: 8px;
+        }
+
+        /* Custom style for Speech Preferences modal sliders */
+        #prefSpeechRate, #prefPitch {
+            accent-color: #96a88e;
+            border-radius: 8px;
+        }
+        #prefSpeechRate::-webkit-slider-thumb, #prefPitch::-webkit-slider-thumb {
+            background: #96a88e;
+            border-radius: 50%;
+        }
+        #prefSpeechRate::-moz-range-thumb, #prefPitch::-moz-range-thumb {
+            background: #96a88e;
+            border-radius: 50%;
+        }
+        #prefSpeechRate::-ms-thumb, #prefPitch::-ms-thumb {
+            background: #96a88e;
+            border-radius: 50%;
+        }
+        #prefSpeechRate::-webkit-slider-runnable-track, #prefPitch::-webkit-slider-runnable-track {
+            background: #e8eee4;
+            border-radius: 8px;
+        }
+        #prefSpeechRate::-moz-range-track, #prefPitch::-moz-range-track {
+            background: #e8eee4;
+            border-radius: 8px;
+        }
+        #prefSpeechRate::-ms-fill-lower, #prefSpeechRate::-ms-fill-upper,
+        #prefPitch::-ms-fill-lower, #prefPitch::-ms-fill-upper {
+            background: #e8eee4;
+            border-radius: 8px;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .play-btn {
+            background: var(--sage-accent);
+            color: white;
+        }
+
+        .play-btn:hover {
+            background: var(--sage-accent-hover);
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid var(--sage-accent);
+            color: var(--sage-accent);
+        }
+
+        .save-btn:hover {
+            background: var(--sage-lighter);
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #d97706;
+            color: #d97706;
+        }
+
+        .clear-btn:hover {
+            background: rgba(217, 119, 6, 0.1);
+        }
+
+        .download-app-small {
+            background: transparent;
+            border: 1px solid var(--sage-text-light);
+            color: var(--sage-text-light);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Image Feature Layout */
+        .image-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .upload-zone {
+            background: white;
+            border: 2px dashed var(--sage-lighter);
+            border-radius: 12px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--sage-accent);
+            background: var(--sage-lightest);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: var(--sage-text-light);
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            color: var(--sage-text-medium);
+            font-size: 14px;
+        }
+
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-preview {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 8px;
+        }
+
+        .description-area {
+            background: var(--sage-lightest);
+            border: 1px solid var(--sage-lighter);
+            border-radius: 8px;
+            padding: 16px;
+            color: var(--sage-text-medium);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 80px;
+        }
+
+        .upload-image-btn {
+            background: var(--sage-accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            align-self: flex-end;
+        }
+
+        .play-description-btn {
+            background: transparent;
+            border: 1px solid var(--sage-accent);
+            color: var(--sage-accent);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 12px;
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Subtitle Feature Layout */
+        .subtitle-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .video-input-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .video-url-input {
+            flex: 1;
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--sage-text-dark);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .video-url-input:focus {
+            border-color: var(--sage-accent);
+        }
+
+        .video-url-input::placeholder {
+            color: var(--sage-text-light);
+        }
+
+        .upload-video-btn {
+            background: var(--sage-accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .camera-btn {
+            background: transparent;
+            border: 1px solid var(--sage-accent);
+            color: var(--sage-accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .video-player {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 12px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sage-text-light);
+            font-size: 16px;
+        }
+
+        .subtitles-area {
+            background: white;
+            border: 1px solid var(--sage-lighter);
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 80px;
+            color: var(--sage-text-dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .speech-layout,
+            .image-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+
+        /* Hidden file input */
+        .hidden {
+            display: none;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--sage-lighter);
+            border-radius: 50%;
+            border-top-color: var(--sage-accent);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dark Mode Styles */
+        :root.dark-mode {
+            --bg-primary: #23272f;
+            --bg-sidebar: #23272f;
+            --bg-tertiary: #2c313a;
+            --bg-card: #23272f;
+            --sage-accent: #b7ceb4;
+            --sage-accent-hover: #a1b59b;
+            --sage-text-dark: #f0f0f0;
+            --sage-text-medium: #c2d6bc;
+            --sage-text-light: #b7ceb4;
+            --sage-lighter: #2c313a;
+            --sage-lightest: #31363f;
+            --sage-cream: #23272f;
+        }
+        :root.dark-mode body,
+        :root.dark-mode .sidebar,
+        :root.dark-mode .main-content,
+        :root.dark-mode .feature-card,
+        :root.dark-mode .speech-area,
+        :root.dark-mode .transcribed-area,
+        :root.dark-mode .text-input,
+        :root.dark-mode .image-preview,
+        :root.dark-mode .description-area,
+        :root.dark-mode .subtitles-area,
+        :root.dark-mode .video-player {
+            background: var(--bg-primary) !important;
+            color: var(--sage-text-dark) !important;
+            border-color: var(--sage-lighter) !important;
+        }
+        :root.dark-mode .nav-item,
+        :root.dark-mode .action-btn,
+        :root.dark-mode .preferences-btn,
+        :root.dark-mode .upload-image-btn,
+        :root.dark-mode .play-description-btn,
+        :root.dark-mode .download-app-btn,
+        :root.dark-mode .download-app-small,
+        :root.dark-mode .camera-btn,
+        :root.dark-mode .upload-video-btn {
+            background: var(--bg-tertiary) !important;
+            color: var(--sage-text-dark) !important;
+            border-color: var(--sage-lighter) !important;
+        }
+        :root.dark-mode .nav-item.active,
+        :root.dark-mode .action-btn.primary {
+            background: var(--sage-accent) !important;
+            color: #23272f !important;
+        }
+        :root.dark-mode input,
+        :root.dark-mode textarea {
+            background: var(--bg-tertiary) !important;
+            color: var(--sage-text-dark) !important;
+            border-color: var(--sage-lighter) !important;
+        }
+        :root.dark-mode .loading {
+            border-color: var(--sage-lighter);
+            border-top-color: var(--sage-accent);
+        }
+        :root.dark-mode #preferencesModal .preferences-modal-inner {
+            background: #23272f !important;
+            color: var(--sage-text-dark) !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.45) !important;
+        }
+        :root.dark-mode #preferencesModal label,
+        :root.dark-mode #preferencesModal span,
+        :root.dark-mode #preferencesModal h2 {
+            color: var(--sage-text-dark) !important;
+        }
+        :root.dark-mode #preferencesModal input[type="range"] {
+            background: var(--bg-tertiary) !important;
+        }
+        :root.dark-mode #preferencesModal button {
+            background: var(--sage-accent) !important;
+            color: #23272f !important;
+            border: none !important;
+        }
+        :root.dark-mode #preferencesModal #cutPreferencesBtn {
+            background: transparent !important;
+            color: var(--sage-text-light) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo">VisionAI</div>
+        
+        <div class="nav-section">
+            <h3>Assistive Suite</h3>
+            <button class="nav-item overview active">Overview</button>
+            <button class="nav-item speech">Speech</button>
+            <button class="nav-item images">Images</button>
+            <button class="nav-item subtitles">Subtitles</button>
+        </div>
+
+        <div class="nav-section">
+            <h3>Quick actions</h3>
+            <button class="action-btn stt primary">Start STT</button>
+            <button class="action-btn tts">Play TTS</button>
+            <button class="action-btn upload">Upload</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1 style="font-weight: bold;">VisionAI</h1>
+            <div class="header-right">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Search tools, settings...">
+                </div>
+                <button class="download-app-btn">📥 Download App</button>
+            </div>
+        </header>
+
+        <!-- Features Container -->
+        <div class="features-container">
+            
+            <!-- Speech-to-Text & Text-to-Speech Feature -->
+            <section class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-title">
+                        <span class="feature-icon">🎤</span>
+                        Speech-to-Text & Text-to-Speech
+                    </div>
+                    <button class="preferences-btn" id="openPreferencesBtn">⚙ Preferences</button>
+                </div>
+
+                <div class="speech-layout">
+                    <div class="input-column">
+                        <div class="input-label">Speech Input</div>
+                        <div class="speech-area" id="speechArea">
+                            <div class="mic-icon">🎤</div>
+                            <div class="speech-text">Tap to start listening</div>
+                        </div>
+                        <div class="control-buttons" id="speechControlBtns" style="margin-top:10px;">
+                            <button class="control-btn play-btn" id="startSpeechBtn">▶️ Start</button>
+                            <button class="control-btn clear-btn" id="stopSpeechBtn">⏹ Stop</button>
+                        </div>
+                        <div class="input-label" style="margin-top: 16px;">Transcribed text</div>
+                        <div class="transcribed-area" id="transcribedText">
+                            Your words will appear here in real time...
+                        </div>
+                        <div class="control-buttons" style="margin-top:10px; width:100%;">
+                            <button class="control-btn save-btn" id="saveTranscribedBtn">💾 Save Script</button>
+                            <button class="control-btn clear-btn" id="clearTranscribedBtn">🗑 Clear Text</button>
+                        </div>
+                    </div>
+
+                    <div class="input-column">
+                        <div class="input-label">Text Input</div>
+                        <textarea class="text-input" id="textInput" 
+                                placeholder="Type or paste text to synthesize speech..."></textarea>
+                        <div style="height: 16px;"></div>
+                        <button class="control-btn play-btn" id="playBtn">
+                            ▶️ Play audio
+                        </button>
+
+                        <div class="control-buttons">
+                            <button class="control-btn save-btn">💾 Save Transcript</button>
+                            <button class="control-btn clear-btn">🗑 Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image to Audio Description Feature -->
+            <section class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-title">
+                        <span class="feature-icon">🖼️</span>
+                        Image to Audio Description
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span id="apiStatus" style="font-size: 12px; color: var(--sage-text-light);">API Key Required</span>
+                        <button class="upload-image-btn">📤 Upload Image</button>
+                    </div>
+                </div>
+
+                <div class="image-layout">
+                    <div class="input-column">
+                        <div class="input-label">Image Input</div>
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">Drag & drop or click to upload</div>
+                        </div>
+                    </div>
+
+                    <div class="input-column">
+                        <div class="input-label">Preview</div>
+                        <div class="preview-section">
+                            <div class="image-preview" id="imagePreview">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop&crop=face" 
+                                     alt="Person working at desk with books" class="preview-img">
+                            </div>
+                            <div class="description-area" id="descriptionArea">
+                                Generated audio description will appear here...
+                            </div>
+                            <button class="play-description-btn" id="playDescBtn">
+                                ▶️ Play description
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Subtitle Generator Feature -->
+            <section class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-title">
+                        <span class="feature-icon">📝</span>
+                        Real-time Subtitle Generator
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="camera-btn" id="startCameraBtn">📹 Use Camera</button>
+                        <button class="camera-btn" id="stopCameraBtn">⏹ Stop Camera</button>
+                    </div>
+                </div>
+
+                <div class="subtitle-layout">
+                    <div class="video-input-row">
+                        <input type="text" class="video-url-input" placeholder="Paste video URL">
+                        <button class="upload-video-btn">Upload Video</button>
+                    </div>
+
+                    <div class="video-player" id="videoPlayer">
+                        Video player placeholder
+                    </div>
+
+                    <div>
+                        <div class="input-label">Live subtitles</div>
+                        <div class="subtitles-area" id="liveSubtitles">
+                            [00:00:02] Welcome to the demo. Subtitles will appear here in real time...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="fileInput" class="hidden" accept="image/*">
+
+    <!-- Preferences Modal -->
+    <div id="preferencesModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.25); z-index:1000; align-items:center; justify-content:center;">
+        <div class="preferences-modal-inner" style="background:white; border-radius:16px; padding:32px; min-width:320px; max-width:90vw; box-shadow:0 8px 32px rgba(0,0,0,0.15); position:relative; display:flex; flex-direction:column; align-items:stretch;">
+            <button id="cutPreferencesBtn" title="Close" style="position:absolute; top:12px; right:12px; background:transparent; border:none; font-size:20px; color:var(--sage-text-light); cursor:pointer; z-index:2;">✖</button>
+            <h2 style="font-size:20px; font-weight:600; margin-bottom:24px; color:var(--sage-text-dark);">Preferences</h2>
+            <div style="margin-bottom:20px;">
+                <label for="openaiApiKey" style="font-size:14px; color:var(--sage-text-medium); display:block; margin-bottom:5px;">OpenAI API Key</label>
+                <input type="password" id="openaiApiKey" placeholder="Enter your OpenAI API key" style="width:100%; padding:8px; border:1px solid var(--sage-lighter); border-radius:6px; font-size:14px;">
+                <small style="font-size:12px; color:var(--sage-text-light); margin-top:4px; display:block;">Required for AI image descriptions</small>
+            </div>
+            <div style="margin-bottom:20px;">
+                <label for="prefSpeechRate" style="font-size:14px; color:var(--sage-text-medium);">Speech Rate</label>
+                <input type="range" id="prefSpeechRate" min="0.5" max="2" step="0.05" value="1" style="width:100%;">
+                <span id="prefSpeechRateValue" style="font-size:13px; color:var(--sage-text-medium); margin-left:8px;">1.00x</span>
+            </div>
+            <div style="margin-bottom:20px;">
+                <label for="prefPitch" style="font-size:14px; color:var(--sage-text-medium);">Pitch</label>
+                <input type="range" id="prefPitch" min="0.5" max="2" step="0.05" value="1" style="width:100%;">
+                <span id="prefPitchValue" style="font-size:13px; color:var(--sage-text-medium); margin-left:8px;">1.00</span>
+            </div>
+            <button id="closePreferencesBtn" style="margin-top:10px; padding:8px 20px; border-radius:8px; background:var(--sage-accent); color:white; border:none; font-size:14px;">Close</button>
+            <button id="toggleDarkModeBtn" style="margin-top:18px; align-self:center; padding:6px 18px; border-radius:8px; background:var(--sage-accent); color:white; border:none; font-size:13px;">🌙 Dark Mode</button>
+        </div>
+    </div>
+
+    <script>
+        // OpenAI Configuration
+        let OPENAI_API_KEY = localStorage.getItem('openai_api_key') || '';
+        const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
+
+        // Function to generate image description using OpenAI GPT-4o
+        async function generateImageDescription(base64Image) {
+            console.log('generateImageDescription called with API key:', OPENAI_API_KEY ? 'Set' : 'Not set');
+            
+            if (!OPENAI_API_KEY || OPENAI_API_KEY.trim() === '') {
+                throw new Error('Please set your OpenAI API key in Preferences');
+            }
+
+            console.log('Making API request to OpenAI...');
+            const response = await fetch(OPENAI_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENAI_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: "gpt-4o-2024-08-06",
+                    messages: [
+                        {
+                            role: "user",
+                            content: [
+                                {
+                                    type: "text",
+                                    text: "Describe this image in detail for a visually impaired user."
+                                },
+                                {
+                                    type: "image_url",
+                                    image_url: {
+                                        url: base64Image
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    max_tokens: 300
+                })
+            });
+
+            console.log('API response status:', response.status);
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                console.error('API Error response:', errorData);
+                throw new Error(`OpenAI API error: ${errorData.error?.message || 'Unknown error'}`);
+            }
+
+            const data = await response.json();
+            console.log('API response data:', data);
+            return data.choices[0].message.content;
+        }
+
+        // Function to update API status display
+        function updateApiStatus() {
+            const statusElement = document.getElementById('apiStatus');
+            if (OPENAI_API_KEY && OPENAI_API_KEY.trim() !== '') {
+                statusElement.textContent = '✅ API Ready';
+                statusElement.style.color = 'var(--sage-accent)';
+            } else {
+                statusElement.textContent = '❌ API Key Required';
+                statusElement.style.color = 'var(--sage-text-light)';
+            }
+        }
+
+        // Speech Recognition Setup
+        let recognition;
+        let isListening = false;
+        let speechSynthesis = window.speechSynthesis;
+
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = function() {
+                isListening = true;
+                updateSpeechUI();
+            };
+
+            recognition.onresult = function(event) {
+                let finalTranscript = '';
+                let interimTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+
+                document.getElementById('transcribedText').innerHTML = 
+                    finalTranscript + '<span style="color: var(--sage-accent);">' + interimTranscript + '</span>';
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                updateSpeechUI();
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                isListening = false;
+                updateSpeechUI();
+            };
+        }
+
+        // Speech Area Click Handler
+        document.getElementById('speechArea').addEventListener('click', function() {
+            if (!recognition) return;
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+
+        // Update Speech UI
+        function updateSpeechUI() {
+            const speechArea = document.getElementById('speechArea');
+            const micIcon = speechArea.querySelector('.mic-icon');
+            const speechText = speechArea.querySelector('.speech-text');
+
+            if (isListening) {
+                speechArea.classList.add('listening');
+                speechText.innerHTML = 'Listening... <span class="loading"></span>';
+            } else {
+                speechArea.classList.remove('listening');
+                speechText.textContent = 'Tap to start listening';
+            }
+        }
+
+        // --- SPEECH RATE SLIDER ---
+        const speechRateSlider = document.getElementById('speechRate');
+        const speechRateValue = document.getElementById('speechRateValue');
+        if (speechRateSlider && speechRateValue) {
+            speechRateSlider.addEventListener('input', function() {
+                speechRateValue.textContent = parseFloat(this.value).toFixed(2) + 'x';
+            });
+        }
+
+        // --- PREFERENCES MODAL LOGIC ---
+        const preferencesModal = document.getElementById('preferencesModal');
+        const openPreferencesBtn = document.getElementById('openPreferencesBtn');
+        const closePreferencesBtn = document.getElementById('closePreferencesBtn');
+        const cutPreferencesBtn = document.getElementById('cutPreferencesBtn');
+        const prefSpeechRate = document.getElementById('prefSpeechRate');
+        const prefSpeechRateValue = document.getElementById('prefSpeechRateValue');
+        const prefPitch = document.getElementById('prefPitch');
+        const prefPitchValue = document.getElementById('prefPitchValue');
+        const openaiApiKeyInput = document.getElementById('openaiApiKey');
+        let userSpeechRate = 1;
+        let userPitch = 1;
+        openPreferencesBtn.addEventListener('click', function() {
+            preferencesModal.style.display = 'flex';
+            // Load current API key value
+            openaiApiKeyInput.value = OPENAI_API_KEY;
+        });
+        closePreferencesBtn.addEventListener('click', function() {
+            // Save API key when closing preferences
+            OPENAI_API_KEY = openaiApiKeyInput.value.trim();
+            localStorage.setItem('openai_api_key', OPENAI_API_KEY);
+            updateApiStatus();
+            preferencesModal.style.display = 'none';
+        });
+        cutPreferencesBtn.addEventListener('click', function() {
+            // Save API key when closing preferences
+            OPENAI_API_KEY = openaiApiKeyInput.value.trim();
+            localStorage.setItem('openai_api_key', OPENAI_API_KEY);
+            updateApiStatus();
+            preferencesModal.style.display = 'none';
+        });
+        prefSpeechRate.addEventListener('input', function() {
+            prefSpeechRateValue.textContent = parseFloat(this.value).toFixed(2) + 'x';
+            userSpeechRate = parseFloat(this.value);
+        });
+        prefPitch.addEventListener('input', function() {
+            prefPitchValue.textContent = parseFloat(this.value).toFixed(2);
+            userPitch = parseFloat(this.value);
+        });
+        // Set initial values
+        prefSpeechRateValue.textContent = parseFloat(prefSpeechRate.value).toFixed(2) + 'x';
+        prefPitchValue.textContent = parseFloat(prefPitch.value).toFixed(2);
+
+        // Text-to-Speech
+        document.getElementById('playBtn').addEventListener('click', function() {
+            const text = document.getElementById('textInput').value;
+            if (!text.trim()) {
+                alert('Please enter some text to convert to speech');
+                return;
+            }
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = userSpeechRate;
+            utterance.pitch = userPitch;
+            utterance.volume = 1.0; // Set to maximum
+            utterance.onstart = function() {
+                document.getElementById('playBtn').innerHTML = '⏸ Pause audio';
+            };
+            utterance.onend = function() {
+                document.getElementById('playBtn').innerHTML = '▶️ Play audio';
+            };
+            speechSynthesis.speak(utterance);
+        });
+
+        // Image Upload Handling
+        document.getElementById('uploadZone').addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+
+        // Fix: Make 'Upload Image' button trigger file input
+        document.querySelector('.upload-image-btn').addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = async function(event) {
+                    const img = document.querySelector('#imagePreview .preview-img');
+                    img.src = event.target.result;
+                    
+                    // Generate AI description using OpenAI GPT-4o
+                    const descriptionArea = document.getElementById('descriptionArea');
+                    descriptionArea.textContent = 'Generating description...';
+                    
+                    try {
+                        const description = await generateImageDescription(event.target.result);
+                        descriptionArea.textContent = description;
+                    } catch (error) {
+                        console.error('Error generating description:', error);
+                        descriptionArea.textContent = 'Error generating description. Please check your API key and try again.';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and Drop for Images
+        const uploadZone = document.getElementById('uploadZone');
+
+        uploadZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--sage-accent)';
+            this.style.backgroundColor = 'var(--sage-lightest)';
+        });
+
+        uploadZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--sage-lighter)';
+            this.style.backgroundColor = 'white';
+        });
+
+        uploadZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--sage-lighter)';
+            this.style.backgroundColor = 'white';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                const file = files[0];
+                const reader = new FileReader();
+                reader.onload = async function(event) {
+                    const img = document.querySelector('#imagePreview .preview-img');
+                    img.src = event.target.result;
+                    
+                    // Generate AI description using OpenAI GPT-4o
+                    const descriptionArea = document.getElementById('descriptionArea');
+                    descriptionArea.textContent = 'Generating description...';
+                    
+                    try {
+                        const description = await generateImageDescription(event.target.result);
+                        descriptionArea.textContent = description;
+                    } catch (error) {
+                        console.error('Error generating description:', error);
+                        descriptionArea.textContent = 'Error generating description. Please check your API key and try again.';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Play Description
+        document.getElementById('playDescBtn').addEventListener('click', function() {
+            const description = document.getElementById('descriptionArea').textContent;
+            if (description && description !== 'Generated audio description will appear here...') {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(description);
+                utterance.volume = 1.0; // Set to maximum
+                speechSynthesis.speak(utterance);
+            }
+        });
+
+        // --- CAMERA & SUBTITLE LOGIC FOR SUBTITLE GENERATOR ---
+        let cameraStream = null;
+        let subtitleRecognition = null;
+        let subtitleRecognitionActive = false;
+        function startLiveSubtitles() {
+            const liveSubtitles = document.getElementById('liveSubtitles');
+            const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognitionClass) {
+                liveSubtitles.textContent = 'Speech Recognition is not supported in this browser.';
+                return;
+            }
+            if (subtitleRecognition && subtitleRecognitionActive) {
+                subtitleRecognition.onresult = null;
+                subtitleRecognition.onerror = null;
+                subtitleRecognition.onend = null;
+                subtitleRecognition.stop();
+                subtitleRecognitionActive = false;
+            }
+            subtitleRecognition = new SpeechRecognitionClass();
+            subtitleRecognition.continuous = true;
+            subtitleRecognition.interimResults = true;
+            subtitleRecognition.lang = 'en-US';
+            subtitleRecognitionActive = true;
+            let finalTranscript = '';
+            subtitleRecognition.onresult = function(event) {
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript + ' ';
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                liveSubtitles.innerHTML =
+                    '<span style="color:var(--sage-accent);">' + interimTranscript + '</span>' +
+                    '<br><span style="color:var(--sage-text-dark);">' + finalTranscript + '</span>';
+            };
+            subtitleRecognition.onerror = function(event) {
+                liveSubtitles.textContent = 'Speech recognition error: ' + event.error;
+                subtitleRecognitionActive = false;
+            };
+            subtitleRecognition.onend = function() {
+                if (subtitleRecognitionActive) {
+                    subtitleRecognition.start();
+                }
+            };
+            subtitleRecognition.start();
+            liveSubtitles.textContent = 'Listening for subtitles...';
+        }
+        function stopLiveSubtitles() {
+            if (subtitleRecognition && subtitleRecognitionActive) {
+                subtitleRecognition.onresult = null;
+                subtitleRecognition.onerror = null;
+                subtitleRecognition.onend = null;
+                subtitleRecognition.stop();
+                subtitleRecognitionActive = false;
+                document.getElementById('liveSubtitles').textContent = 'Live subtitles stopped.';
+            }
+        }
+        document.getElementById('startCameraBtn').addEventListener('click', function() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.innerHTML = '';
+            const video = document.createElement('video');
+            video.autoplay = true;
+            video.style.width = '100%';
+            video.style.height = '100%';
+            video.style.borderRadius = '12px';
+            videoPlayer.appendChild(video);
+            navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                .then(stream => {
+                    cameraStream = stream;
+                    video.srcObject = stream;
+                    startLiveSubtitles(); // Start subtitles automatically
+                })
+                .catch(err => {
+                    videoPlayer.textContent = 'Unable to access camera: ' + err.message;
+                });
+        });
+        document.getElementById('stopCameraBtn').addEventListener('click', function() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.innerHTML = 'Video player placeholder';
+            stopLiveSubtitles(); // Stop subtitles automatically
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                // Sidebar navigation logic
+                const featureCards = document.querySelectorAll('.feature-card');
+                const type = this.classList.contains('overview') ? 'overview'
+                    : this.classList.contains('speech') ? 'speech'
+                    : this.classList.contains('images') ? 'images'
+                    : this.classList.contains('subtitles') ? 'subtitles'
+                    : this.classList.contains('settings') ? 'settings'
+                    : '';
+                if (type === 'overview') {
+                    featureCards.forEach(card => card.style.display = '');
+                } else if (type) {
+                    featureCards.forEach(card => {
+                        // Match by icon emoji in .feature-icon
+                        const icon = card.querySelector('.feature-icon');
+                        if (!icon) { card.style.display = 'none'; return; }
+                        if ((type === 'speech' && icon.textContent.includes('🎤')) ||
+                            (type === 'images' && icon.textContent.includes('🖼️')) ||
+                            (type === 'subtitles' && icon.textContent.includes('📝')) ) {
+                            card.style.display = '';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // Save Transcript
+        document.querySelectorAll('.save-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                // Find the closest input column
+                const inputColumn = btn.closest('.input-column');
+                let text = '';
+                if (inputColumn) {
+                    // If this is the left column (transcribed text)
+                    const transcribed = inputColumn.querySelector('#transcribedText');
+                    if (transcribed) {
+                        text = transcribed.textContent;
+                    }
+                    // If this is the right column (text input)
+                    const textInput = inputColumn.querySelector('#textInput');
+                    if (textInput) {
+                        text = textInput.value;
+                    }
+                }
+                // Fallback: try global selectors if not found in column
+                if (!text) {
+                    const transcribed = document.getElementById('transcribedText');
+                    if (transcribed) text = transcribed.textContent;
+                }
+                if (!text) {
+                    const textInput = document.getElementById('textInput');
+                    if (textInput) text = textInput.value;
+                }
+                if (text && text.trim() && text !== 'Your words will appear here in real time...') {
+                    const blob = new Blob([text], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'transcript.txt';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 100);
+                } else {
+                    alert('Nothing to save!');
+                }
+            });
+        });
+
+        // Save Script for Transcribed Text
+        document.getElementById('saveTranscribedBtn').addEventListener('click', function() {
+            const text = document.getElementById('transcribedText').textContent;
+            if (text && text.trim() && text !== 'Your words will appear here in real time...') {
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'transcribed_script.txt';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+            } else {
+                alert('Nothing to save!');
+            }
+        });
+
+        // Clear All
+        document.querySelector('.clear-btn').addEventListener('click', function() {
+            document.getElementById('transcribedText').textContent = 'Your words will appear here in real time...';
+            document.getElementById('textInput').value = '';
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+        });
+
+        // Clear Transcribed Text
+        let persistentFinalTranscript = '';
+        document.getElementById('clearTranscribedBtn').addEventListener('click', function() {
+            document.getElementById('transcribedText').textContent = 'Your words will appear here in real time...';
+            persistentFinalTranscript = '';
+        });
+
+        // --- SEARCH FUNCTIONALITY ---
+        document.querySelector('.search-input').addEventListener('input', function() {
+            const query = this.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                // Get all text content inside the card
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // --- QUICK ACTIONS ---
+        document.querySelector('.action-btn.stt').addEventListener('click', function() {
+            // Toggle speech recognition
+            if (!recognition) return;
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+        document.querySelector('.action-btn.tts').addEventListener('click', function() {
+            // Scroll to the Text Input section and focus the textarea
+            const textInput = document.getElementById('textInput');
+            if (textInput) {
+                textInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => textInput.focus(), 400); // Wait for scroll
+            }
+            document.getElementById('playBtn').click();
+        });
+        document.querySelector('.action-btn.upload').addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+        // --- SPEECH START/STOP BUTTONS ---
+        document.getElementById('startSpeechBtn').addEventListener('click', function() {
+            if (recognition && !isListening) recognition.start();
+        });
+        document.getElementById('stopSpeechBtn').addEventListener('click', function() {
+            if (recognition && isListening) recognition.stop();
+        });
+
+        // --- DARK MODE FUNCTIONALITY ---
+        const darkModeBtn = document.getElementById('toggleDarkModeBtn');
+        const root = document.documentElement;
+        function setDarkMode(enabled) {
+            if (enabled) {
+                root.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                root.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'false');
+            }
+        }
+        darkModeBtn.addEventListener('click', function() {
+            const isDark = root.classList.contains('dark-mode');
+            setDarkMode(!isDark);
+            darkModeBtn.textContent = !isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+        });
+        // On load, set dark mode if previously enabled
+        if (localStorage.getItem('darkMode') === 'true') {
+            setDarkMode(true);
+            if (darkModeBtn) darkModeBtn.textContent = '☀️ Light Mode';
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update API status on page load
+            updateApiStatus();
+            // Start subtitle simulation after 2 seconds
+            // setTimeout(simulateSubtitles, 2000);
+        });
+    </script>
+</body>
+</html>
